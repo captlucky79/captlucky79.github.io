@@ -6,90 +6,102 @@
 <title>Beat Lab | Michael Linton</title>
 <style>
   :root {
-    --bg: #0b1220;
-    --panel: #121b2e;
-    --panel2: #182440;
-    --line: #26355a;
-    --text: #e8eef8;
-    --muted: #93a3c0;
+    --bg: #07090f;
+    --panel: #10131d;
+    --panel2: #171c2a;
+    --line: #262d42;
+    --text: #eef1f8;
+    --muted: #8e98b3;
+    --hot: #ff3d5a;
     --gold: #f2b84b;
-    --blue: #3b8cff;
-    --on: #f2b84b;
+    --violet: #8b5cf6;
+    --cyan: #22d3ee;
     --play: #ffffff;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: radial-gradient(1200px 600px at 20% -10%, #1b2c55 0%, var(--bg) 60%);
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(139, 92, 246, 0.28) 0%, transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(255, 61, 90, 0.18) 0%, transparent 55%),
+      var(--bg);
     color: var(--text);
     font-family: "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
   }
   a { color: var(--gold); }
   header {
-    max-width: 1100px; margin: 0 auto; padding: 22px 20px 6px;
+    max-width: 1140px; margin: 0 auto; padding: 22px 20px 6px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   }
-  header h1 { margin: 0; font-size: 2rem; letter-spacing: 1px; }
-  header h1 span { color: var(--gold); }
+  header h1 { margin: 0; font-size: 2.2rem; letter-spacing: 2px; text-transform: uppercase; }
+  header h1 span {
+    background: linear-gradient(90deg, var(--hot), var(--violet));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   header p { margin: 4px 0 0; color: var(--muted); }
   .links a { margin-left: 14px; text-decoration: none; font-weight: bold; }
   .links a:hover { text-decoration: underline; }
-  main { max-width: 1100px; margin: 0 auto; padding: 10px 20px 40px; }
+  main { max-width: 1140px; margin: 0 auto; padding: 10px 20px 40px; }
 
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; }
 
   .transport { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
   button, select {
     font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
     border-radius: 10px; padding: 9px 14px; cursor: pointer;
   }
-  button:hover, select:hover { border-color: var(--blue); }
-  button:focus-visible, select:focus-visible, input:focus-visible, .step:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .play { background: var(--gold); color: #1a1300; border-color: var(--gold); font-weight: bold; min-width: 110px; }
-  .play.playing { background: #ff5a5a; border-color: #ff5a5a; color: #fff; }
+  button:hover, select:hover { border-color: var(--violet); }
+  button:focus-visible, select:focus-visible, input:focus-visible, .step:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .play { background: linear-gradient(90deg, var(--hot), #ff7a45); color: #fff; border: none; font-weight: bold; min-width: 112px; }
+  .play.playing { background: var(--panel2); border: 1px solid var(--hot); color: var(--hot); }
   .ctrl { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.95rem; }
   .ctrl strong { color: var(--text); min-width: 3.2ch; display: inline-block; text-align: right; }
-  input[type=range] { accent-color: var(--gold); width: 130px; }
+  input[type=range] { accent-color: var(--hot); width: 120px; }
 
-  .readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .scope { width: 100%; height: 80px; display: block; margin-top: 14px; border-radius: 10px; background: #05070c; border: 1px solid var(--line); }
+
+  .readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
   .readout div { background: var(--panel2); border-radius: 10px; padding: 8px 12px; }
-  .readout small { color: var(--muted); display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; }
+  .readout small { color: var(--muted); display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
   .readout b { font-size: 1.15rem; }
 
-  .grid-wrap { overflow-x: auto; }
-  .grid { min-width: 820px; }
-  .row { display: grid; grid-template-columns: 150px repeat(16, 1fr) 110px; gap: 6px; align-items: center; margin-bottom: 8px; }
-  .label { display: flex; align-items: center; gap: 8px; }
-  .label button { padding: 6px 10px; font-size: 0.85rem; flex: 1; text-align: left; }
-  .label button.muted { opacity: 0.4; text-decoration: line-through; }
-  .step {
-    height: 42px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2);
-    cursor: pointer; transition: transform 0.05s, background 0.1s;
-  }
-  .step.beat { background: #1f2d50; }
-  .step.on { background: var(--on); border-color: var(--on); box-shadow: 0 0 12px rgba(242, 184, 75, 0.35); }
-  .step.on.accent { background: #ff9d3b; border-color: #ff9d3b; }
-  .step.now { outline: 2px solid var(--play); outline-offset: 1px; transform: scale(1.04); }
-  .vol { width: 100%; }
-  .stepnums { color: var(--muted); font-size: 0.75rem; text-align: center; }
-  .stepnums span.now { color: var(--gold); font-weight: bold; }
-
   .phrase { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; margin-top: 10px; }
-  .phrase i { height: 10px; border-radius: 3px; background: var(--panel2); display: block; }
-  .phrase i.done { background: #3b5ba0; }
-  .phrase i.cur { background: var(--gold); }
+  .phrase i { height: 8px; border-radius: 3px; background: var(--panel2); display: block; }
+  .phrase i.done { background: #4b3a8f; }
+  .phrase i.cur { background: var(--hot); }
+
+  .bassbox { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+  .bassbox h2 { margin: 0 8px 0 0; font-size: 1.05rem; color: var(--hot); letter-spacing: 1px; text-transform: uppercase; }
 
   .row-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .hint { color: var(--muted); font-size: 0.9rem; margin: 10px 0 0; }
   kbd { background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; font-size: 0.85em; }
-  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--gold); color: #1a1300; padding: 10px 18px; border-radius: 999px; font-weight: bold; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+
+  .grid-wrap { overflow-x: auto; }
+  .grid { min-width: 860px; }
+  .row { display: grid; grid-template-columns: 150px repeat(16, 1fr) 110px; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .label button { width: 100%; padding: 6px 10px; font-size: 0.85rem; text-align: left; }
+  .label button.muted { opacity: 0.35; text-decoration: line-through; }
+  .step {
+    height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2);
+    cursor: pointer; transition: transform 0.05s, background 0.1s; padding: 0;
+  }
+  .step.beat { background: #1d2335; }
+  .step.on { background: var(--trk); border-color: var(--trk); box-shadow: 0 0 14px var(--glow); }
+  .step.on.accent { background: #ffffff; border-color: var(--trk); box-shadow: 0 0 18px var(--glow), inset 0 0 0 4px var(--trk); }
+  .step.now { outline: 2px solid var(--play); outline-offset: 1px; transform: scale(1.05); }
+  .vol { width: 100%; }
+  .stepnums { color: var(--muted); font-size: 0.75rem; text-align: center; }
+  .stepnums.now { color: var(--hot); font-weight: bold; }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--hot); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: bold; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
   .toast.show { opacity: 1; }
   .about { color: var(--muted); line-height: 1.6; }
   .about h2 { color: var(--text); margin-top: 0; font-size: 1.2rem; }
   @media (max-width: 700px) {
     .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    header h1 { font-size: 1.6rem; }
+    header h1 { font-size: 1.7rem; }
   }
 </style>
 </head>
@@ -97,7 +109,7 @@
 <header>
   <div>
     <h1>Beat <span>Lab</span></h1>
-    <p>A 16-step drum machine for practicing tempo, swing and DJ phrasing.</p>
+    <p>A 16-step beat maker with distorted 808s, hi-hat rolls, and synths.</p>
   </div>
   <nav class="links">
     <a href="scratch.html">&larr; Behind the Decks</a>
@@ -110,37 +122,59 @@
     <div class="transport">
       <button id="playBtn" class="play" aria-pressed="false">&#9654; Play</button>
       <label class="ctrl">Tempo
-        <input id="bpm" type="range" min="60" max="180" value="122" aria-label="Tempo in BPM">
-        <strong id="bpmVal">122</strong> BPM
+        <input id="bpm" type="range" min="60" max="180" value="150" aria-label="Tempo in BPM">
+        <strong id="bpmVal">150</strong> BPM
       </label>
-      <button id="tapBtn" title="Tap 4+ times to set the tempo (shortcut: T)">Tap tempo</button>
+      <button id="tapBtn" title="Tap 3+ times to set the tempo (shortcut: T)">Tap tempo</button>
       <label class="ctrl">Swing
         <input id="swing" type="range" min="0" max="60" value="0" aria-label="Swing amount">
         <strong id="swingVal">0</strong>%
+      </label>
+      <label class="ctrl">Reverb
+        <input id="reverb" type="range" min="0" max="100" value="25" aria-label="Reverb amount">
       </label>
       <label class="ctrl">Master
         <input id="master" type="range" min="0" max="100" value="80" aria-label="Master volume">
       </label>
     </div>
+    <canvas id="scope" class="scope" aria-label="Live waveform of the beat"></canvas>
     <div class="readout" aria-live="polite">
-      <div><small>One beat</small><b id="msBeat">492 ms</b></div>
-      <div><small>One bar (4 beats)</small><b id="msBar">1.97 s</b></div>
-      <div><small>16-bar phrase</small><b id="msPhrase">31.5 s</b></div>
+      <div><small>One beat</small><b id="msBeat">400 ms</b></div>
+      <div><small>One bar (4 beats)</small><b id="msBar">1.60 s</b></div>
+      <div><small>16-bar phrase</small><b id="msPhrase">25.6 s</b></div>
       <div><small>Bar in phrase</small><b id="barNum">— / 16</b></div>
     </div>
     <div class="phrase" id="phrase" aria-hidden="true"></div>
+  </section>
+
+  <section class="panel bassbox">
+    <h2>808</h2>
+    <label class="ctrl">Distortion
+      <input id="drive" type="range" min="0" max="100" value="80" aria-label="808 distortion">
+      <strong id="driveVal">80</strong>%
+    </label>
+    <label class="ctrl">Key
+      <select id="key" aria-label="808 and synth key">
+        <option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option>
+        <option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option>
+        <option value="8">G#</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option>
+      </select>
+    </label>
+    <label class="ctrl">Length
+      <input id="length" type="range" min="20" max="160" value="110" aria-label="808 length">
+    </label>
   </section>
 
   <section class="panel">
     <div class="row-tools">
       <label class="ctrl">Preset
         <select id="preset" aria-label="Choose a preset pattern">
-          <option value="house">House: four on the floor</option>
+          <option value="rage">Rap: rage</option>
+          <option value="trap">Rap: trap</option>
           <option value="boombap">Hip-hop: boom bap</option>
-          <option value="trap">Trap</option>
+          <option value="house">House: four on the floor</option>
           <option value="dembow">Reggaeton: dembow</option>
           <option value="breaks">Breakbeat</option>
-          <option value="disco">Disco</option>
         </select>
       </label>
       <button id="loadPreset">Load preset</button>
@@ -148,7 +182,7 @@
       <button id="clearBtn">Clear</button>
       <button id="shareBtn" title="Copy a link that recreates this beat">Copy share link</button>
     </div>
-    <p class="hint">Click a step to turn it on, click again to accent it, and a third time to turn it off. Shortcuts: <kbd>Space</kbd> play/stop, <kbd>T</kbd> tap tempo, <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> nudge tempo.</p>
+    <p class="hint">Click a step once to turn it on, twice to accent it, and three times to turn it off. Accents do something special: hi-hats play a roll, the 808 slides down in pitch, and the synth plays a longer chord. Shortcuts: <kbd>Space</kbd> play/stop, <kbd>T</kbd> tap tempo, <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> nudge tempo.</p>
   </section>
 
   <section class="panel grid-wrap">
@@ -157,7 +191,7 @@
 
   <section class="panel about">
     <h2>About Beat Lab</h2>
-    <p>I built Beat Lab with help from AI because I wanted a simple way to practice tempo and phrasing for DJing. You can make a 16-step beat, tap in the tempo of a song, and add swing. The phrase counter counts out 16 bars, which is how DJs line up transitions. All of the sounds are made live with the Web Audio API, so there aren't any audio files.</p>
+    <p>I built Beat Lab with help from AI because I wanted a simple way to practice tempo and phrasing for DJing. Then I added distorted 808s that slide in pitch and a rage rap preset, plus hi-hat rolls and a synth for chords. You can make a 16-step beat, tap in the tempo of a song, and add swing. The phrase counter counts out 16 bars, which is how DJs line up transitions. All of the sounds are made live with the Web Audio API, so there aren't any audio files.</p>
   </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -166,105 +200,219 @@
 (() => {
   const STEPS = 16;
   const TRACKS = [
-    { id: "kick",  name: "Kick" },
-    { id: "snare", name: "Snare" },
-    { id: "clap",  name: "Clap" },
-    { id: "chat",  name: "Closed hat" },
-    { id: "ohat",  name: "Open hat" },
-    { id: "perc",  name: "Rim / perc" },
-    { id: "bass",  name: "Sub bass" }
+    { id: "kick",  name: "Kick",       color: "#ff3d5a" },
+    { id: "snare", name: "Snare",      color: "#f2b84b" },
+    { id: "clap",  name: "Clap",       color: "#f59e0b" },
+    { id: "chat",  name: "Hi-hat",     color: "#22d3ee" },
+    { id: "ohat",  name: "Open hat",   color: "#38bdf8" },
+    { id: "perc",  name: "Rim / perc", color: "#a3e635" },
+    { id: "b808",  name: "808",        color: "#ff2e88" },
+    { id: "synth", name: "Synth",      color: "#8b5cf6" }
   ];
 
-  // 0 = off, 1 = on, 2 = accent. Patterns are written as 16-character strings.
+  // 0 = off, 1 = on, 2 = accent. Each pattern is a 16-character string.
   const PRESETS = {
-    house:   { bpm: 124, swing: 0,  p: { kick:"1000100010001000", clap:"0000100000001000", chat:"0010001000100010", ohat:"0000000000000010", perc:"0000000100000100", bass:"0010000100100000", snare:"0000000000000000" } },
-    boombap: { bpm: 90,  swing: 25, p: { kick:"2000001000100000", snare:"0000200000002000", chat:"1010101010101010", perc:"0000000000010000", bass:"1000001000100000", clap:"0000000000000000", ohat:"0000000000000000" } },
-    trap:    { bpm: 140, swing: 0,  p: { kick:"2000000100100000", snare:"0000000020000000", chat:"1111111211111211", ohat:"0000000000000010", bass:"1000000100100000", clap:"0000000010000000", perc:"0000000000000000" } },
-    dembow:  { bpm: 96,  swing: 0,  p: { kick:"2000100020001000", snare:"0001001000010010", chat:"1010101010101010", perc:"0000000000000000", bass:"1000000010000000", clap:"0000000000000000", ohat:"0000000000000000" } },
-    breaks:  { bpm: 132, swing: 10, p: { kick:"2000000000100000", snare:"0000200000002001", chat:"1010101010101010", ohat:"0000000100000000", bass:"1000000000100000", clap:"0000000000000000", perc:"0010000000000100" } },
-    disco:   { bpm: 118, swing: 0,  p: { kick:"1000100010001000", snare:"0000100000001000", chat:"0010001000100010", ohat:"0010001000100010", bass:"1010001010100010", clap:"0000000000000000", perc:"0000000000000000" } }
+    rage:    { bpm: 150, swing: 0,  drive: 85, key: 6, len: 120, p: {
+      kick: "2000001000100100", b808: "2000001000100200", snare: "0000000020000000", clap: "0000000010000000",
+      chat: "1010102010101022", ohat: "0000000000001000", perc: "0000000000000000", synth: "2000000010200000" } },
+    trap:    { bpm: 140, swing: 0,  drive: 60, key: 8, len: 140, p: {
+      kick: "2000000100100000", b808: "2000000100200000", snare: "0000000020000000", clap: "0000000010000000",
+      chat: "1111111211111211", ohat: "0000000000000010", perc: "0001000000000000", synth: "0000000000000000" } },
+    boombap: { bpm: 90,  swing: 25, drive: 30, key: 2, len: 70,  p: {
+      kick: "2000001000100000", b808: "1000001000100000", snare: "0000200000002000", clap: "0000000000000000",
+      chat: "1010101010101010", ohat: "0000000000000000", perc: "0000000000010000", synth: "1000000000000000" } },
+    house:   { bpm: 124, swing: 0,  drive: 20, key: 9, len: 40,  p: {
+      kick: "1000100010001000", b808: "0010001000100010", snare: "0000000000000000", clap: "0000100000001000",
+      chat: "0010001000100010", ohat: "0000000000000010", perc: "0000000100000100", synth: "0010000000100000" } },
+    dembow:  { bpm: 96,  swing: 0,  drive: 35, key: 7, len: 80,  p: {
+      kick: "2000100020001000", b808: "1000000010000000", snare: "0001001000010010", clap: "0000000000000000",
+      chat: "1010101010101010", ohat: "0000000000000000", perc: "0000000000000000", synth: "0000000000000000" } },
+    breaks:  { bpm: 132, swing: 10, drive: 45, key: 4, len: 60,  p: {
+      kick: "2000000000100000", b808: "1000000000100000", snare: "0000200000002001", clap: "0000000000000000",
+      chat: "1010101010101010", ohat: "0000000100000000", perc: "0010000000000100", synth: "0000000000000000" } }
   };
 
   const state = {
-    bpm: 122, swing: 0, master: 0.8, playing: false, step: 0, bar: 0,
-    grid: {}, mute: {}, vol: {}
+    bpm: 150, swing: 0, master: 0.8, reverb: 0.25, drive: 0.8, key: 6, len: 1.1,
+    playing: false, step: 0, bar: 0, grid: {}, mute: {}, vol: {}
   };
   TRACKS.forEach(t => { state.grid[t.id] = new Array(STEPS).fill(0); state.mute[t.id] = false; state.vol[t.id] = 0.8; });
 
-  // ---------- audio ----------
-  let ctx, masterGain, noiseBuf;
+  // ---------- audio graph ----------
+  let ctx, masterGain, comp, analyser, noiseBuf, reverbSend, reverbReturn;
+  let bassIn, shaper, bassTone, bassOut, current808 = null;
+
+  function makeImpulse(seconds) {
+    const rate = ctx.sampleRate, len = Math.floor(rate * seconds);
+    const buf = ctx.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    }
+    return buf;
+  }
+  function makeCurve(amount) {
+    // Soft clipping curve: the higher the amount, the harder the 808 clips
+    const n = 2048, curve = new Float32Array(n), k = 1 + amount * 24;
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / n - 1;
+      curve[i] = Math.atan(x * k) / Math.atan(k);
+    }
+    return curve;
+  }
+  function setDrive(v) {
+    state.drive = v / 100;
+    document.getElementById("drive").value = v;
+    document.getElementById("driveVal").textContent = v;
+    if (shaper) {
+      shaper.curve = makeCurve(state.drive);
+      bassTone.frequency.value = 900 + state.drive * 3600;   // more drive lets more grit through
+      bassOut.gain.value = 0.7 - state.drive * 0.3;           // keep the volume even
+    }
+  }
   function audio() {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
-      masterGain = ctx.createGain();
-      masterGain.gain.value = state.master;
-      const comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -12; comp.ratio.value = 4;
-      masterGain.connect(comp).connect(ctx.destination);
-      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 1, ctx.sampleRate);
+      masterGain = ctx.createGain(); masterGain.gain.value = state.master;
+      comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -18; comp.knee.value = 6; comp.ratio.value = 12; comp.attack.value = 0.002; comp.release.value = 0.15;
+      const limit = ctx.createGain(); limit.gain.value = 1.2;   // keeps the loudest beats from clipping
+      analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
+      masterGain.connect(comp); comp.connect(limit); limit.connect(analyser); analyser.connect(ctx.destination);
+
+      reverbSend = ctx.createConvolver(); reverbSend.buffer = makeImpulse(2.2);
+      reverbReturn = ctx.createGain(); reverbReturn.gain.value = state.reverb;
+      reverbSend.connect(reverbReturn); reverbReturn.connect(masterGain);
+
+      // 808 bus: voices -> distortion -> tone filter -> output
+      bassIn = ctx.createGain();
+      shaper = ctx.createWaveShaper(); shaper.oversample = "4x";
+      bassTone = ctx.createBiquadFilter(); bassTone.type = "lowpass"; bassTone.Q.value = 0.7;
+      bassOut = ctx.createGain();
+      bassIn.connect(shaper); shaper.connect(bassTone); bassTone.connect(bassOut); bassOut.connect(masterGain);
+      setDrive(Math.round(state.drive * 100));
+
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      drawScope();
     }
     if (ctx.state === "suspended") ctx.resume();
     return ctx;
   }
-  function out(level) { const g = ctx.createGain(); g.gain.value = level; g.connect(masterGain); return g; }
+  function out(level, verb) {
+    const g = ctx.createGain(); g.gain.value = level; g.connect(masterGain);
+    if (verb) { const s = ctx.createGain(); s.gain.value = verb; g.connect(s); s.connect(reverbSend); }
+    return g;
+  }
   function noise(t, dur) { const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.start(t); s.stop(t + dur); return s; }
+  const rootHz = () => 32.703 * Math.pow(2, state.key / 12);   // the key's note in octave 1
 
   const VOICES = {
     kick(t, v) {
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
-      g.gain.setValueAtTime(1.0 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
-      o.connect(g).connect(out(1)); o.start(t); o.stop(t + 0.5);
+      o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.09);
+      g.gain.setValueAtTime(1.15 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+      o.connect(g).connect(out(1)); o.start(t); o.stop(t + 0.4);
+      const c = noise(t, 0.012), f = ctx.createBiquadFilter(), cg = ctx.createGain();   // the click on top
+      f.type = "highpass"; f.frequency.value = 2500;
+      cg.gain.setValueAtTime(0.5 * v, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.012);
+      c.connect(f).connect(cg).connect(out(1));
     },
     snare(t, v) {
       const n = noise(t, 0.25), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      f.type = "highpass"; f.frequency.value = 1200;
-      g.gain.setValueAtTime(0.7 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-      n.connect(f).connect(g).connect(out(1));
+      f.type = "highpass"; f.frequency.value = 1400;
+      g.gain.setValueAtTime(0.75 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      n.connect(f).connect(g).connect(out(1, 0.25));
       const o = ctx.createOscillator(), og = ctx.createGain();
-      o.type = "triangle"; o.frequency.setValueAtTime(190, t);
-      og.gain.setValueAtTime(0.5 * v, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      o.type = "triangle"; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(160, t + 0.08);
+      og.gain.setValueAtTime(0.55 * v, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
       o.connect(og).connect(out(1)); o.start(t); o.stop(t + 0.12);
     },
     clap(t, v) {
-      const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1500; f.Q.value = 0.8;
-      const g = ctx.createGain(); g.connect(out(1)); f.connect(g);
-      [0, 0.012, 0.024].forEach((off, i) => {
-        const n = noise(t + off, 0.03); const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.6 * v, t + off); ng.gain.exponentialRampToValueAtTime(0.001, t + off + (i === 2 ? 0.18 : 0.025));
+      const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1600; f.Q.value = 0.9;
+      const g = ctx.createGain(); g.connect(out(1, 0.35)); f.connect(g);
+      [0, 0.011, 0.022].forEach((off, i) => {
+        const n = noise(t + off, 0.03), ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.65 * v, t + off); ng.gain.exponentialRampToValueAtTime(0.001, t + off + (i === 2 ? 0.2 : 0.025));
         n.connect(ng).connect(f);
       });
     },
-    chat(t, v) {
-      const n = noise(t, 0.06), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      f.type = "highpass"; f.frequency.value = 7000;
-      g.gain.setValueAtTime(0.35 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-      n.connect(f).connect(g).connect(out(1));
+    chat(t, v, len, accent) {
+      const hits = accent ? 3 : 1;              // accented hi-hats play a fast roll
+      for (let i = 0; i < hits; i++) {
+        const tt = t + (len / hits) * i;
+        const n = noise(tt, 0.05), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        f.type = "highpass"; f.frequency.value = 7500;
+        const lvl = (accent ? 0.28 + i * 0.05 : 0.32) * v;
+        g.gain.setValueAtTime(lvl, tt); g.gain.exponentialRampToValueAtTime(0.001, tt + 0.04);
+        n.connect(f).connect(g).connect(out(1));
+      }
     },
     ohat(t, v) {
-      const n = noise(t, 0.4), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      const n = noise(t, 0.45), f = ctx.createBiquadFilter(), g = ctx.createGain();
       f.type = "highpass"; f.frequency.value = 6500;
-      g.gain.setValueAtTime(0.3 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-      n.connect(f).connect(g).connect(out(1));
+      g.gain.setValueAtTime(0.28 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+      n.connect(f).connect(g).connect(out(1, 0.2));
     },
     perc(t, v) {
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "square"; o.frequency.setValueAtTime(820, t);
-      g.gain.setValueAtTime(0.18 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-      o.connect(g).connect(out(1)); o.start(t); o.stop(t + 0.06);
+      o.type = "square"; o.frequency.setValueAtTime(880, t);
+      g.gain.setValueAtTime(0.16 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+      o.connect(g).connect(out(1, 0.3)); o.start(t); o.stop(t + 0.06);
     },
-    bass(t, v, len) {
+    b808(t, v, len, accent) {
+      // Only one 808 plays at a time, so cut the last one off quickly
+      if (current808) {
+        const old = current808;
+        old.g.gain.cancelScheduledValues(t);
+        old.g.gain.setValueAtTime(old.g.gain.value || 0.0001, t);
+        old.g.gain.linearRampToValueAtTime(0.0001, t + 0.015);
+        old.o.stop(t + 0.03);
+      }
+      const root = rootHz();
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(55, t);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.8 * v, t + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.001, t + Math.max(0.15, len * 1.6));
-      o.connect(g).connect(out(1)); o.start(t); o.stop(t + Math.max(0.2, len * 1.7));
+      o.type = "sine";
+      if (accent) {                               // slide down from an octave up
+        o.frequency.setValueAtTime(root * 2, t);
+        o.frequency.exponentialRampToValueAtTime(root, t + 0.18);
+      } else {                                    // quick pitch drop for punch
+        o.frequency.setValueAtTime(root * 1.6, t);
+        o.frequency.exponentialRampToValueAtTime(root, t + 0.04);
+      }
+      const dur = state.len * (accent ? 1.25 : 1);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.95 * v, t + 0.006);
+      g.gain.setValueAtTime(0.95 * v, t + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(bassIn);
+      o.start(t); o.stop(t + dur + 0.05);
+      current808 = { o, g };
+      o.onended = () => { if (current808 && current808.o === o) current808 = null; };
+    },
+    synth(t, v, len, accent) {
+      // A bright minor chord made of detuned saw waves, like a rage lead
+      const base = rootHz() * 8;
+      const notes = [0, 3, 7, 12].map(s => base * Math.pow(2, s / 12));
+      const dur = accent ? len * 6 : len * 2.2;
+      const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 4;
+      f.frequency.setValueAtTime(6500, t); f.frequency.exponentialRampToValueAtTime(900, t + dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12 * v, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      f.connect(g); g.connect(out(1, 0.45));
+      notes.forEach(freq => {
+        [-9, 0, 9].forEach(cents => {
+          const o = ctx.createOscillator();
+          o.type = "sawtooth"; o.frequency.value = freq; o.detune.value = cents;
+          o.connect(f); o.start(t); o.stop(t + dur + 0.05);
+        });
+      });
     }
   };
 
-  // ---------- scheduler (look-ahead timing so the beat stays tight) ----------
+  // ---------- scheduler (look-ahead timing keeps the beat tight) ----------
   let nextTime = 0, timer = null;
   const stepLen = () => 60 / state.bpm / 4;
   function schedule() {
@@ -274,11 +422,10 @@
       const t = nextTime + swingOffset;
       TRACKS.forEach(tr => {
         const val = state.grid[tr.id][s];
-        if (val && !state.mute[tr.id]) VOICES[tr.id](t, state.vol[tr.id] * (val === 2 ? 1.25 : 0.85), stepLen());
+        if (val && !state.mute[tr.id]) VOICES[tr.id](t, state.vol[tr.id] * (val === 2 ? 1.15 : 0.9), stepLen(), val === 2);
       });
-      const drawAt = (t - ctx.currentTime) * 1000;
       const stepNow = s, barNow = state.bar;
-      setTimeout(() => highlight(stepNow, barNow), Math.max(0, drawAt));
+      setTimeout(() => highlight(stepNow, barNow), Math.max(0, (t - ctx.currentTime) * 1000));
       nextTime += stepLen();
       state.step = (s + 1) % STEPS;
       if (state.step === 0) state.bar = (state.bar + 1) % 16;
@@ -297,7 +444,38 @@
     highlight(-1, -1);
   }
 
-  // ---------- UI ----------
+  // ---------- waveform display ----------
+  const scope = document.getElementById("scope"), sctx = scope.getContext("2d");
+  function sizeScope() { scope.width = scope.clientWidth * (window.devicePixelRatio || 1); scope.height = scope.clientHeight * (window.devicePixelRatio || 1); }
+  function drawFlat() {
+    sizeScope();
+    sctx.clearRect(0, 0, scope.width, scope.height);
+    sctx.strokeStyle = "#262d42"; sctx.lineWidth = 2;
+    sctx.beginPath(); sctx.moveTo(0, scope.height / 2); sctx.lineTo(scope.width, scope.height / 2); sctx.stroke();
+  }
+  function drawScope() {
+    const data = new Uint8Array(analyser.fftSize);
+    const grad = sctx.createLinearGradient(0, 0, scope.width || 800, 0);
+    grad.addColorStop(0, "#ff3d5a"); grad.addColorStop(0.5, "#ff2e88"); grad.addColorStop(1, "#8b5cf6");
+    function frame() {
+      requestAnimationFrame(frame);
+      if (scope.width !== scope.clientWidth * (window.devicePixelRatio || 1)) sizeScope();
+      analyser.getByteTimeDomainData(data);
+      const w = scope.width, h = scope.height;
+      sctx.clearRect(0, 0, w, h);
+      sctx.lineWidth = 2.5 * (window.devicePixelRatio || 1);
+      sctx.strokeStyle = grad; sctx.shadowColor = "#ff2e88"; sctx.shadowBlur = 12;
+      sctx.beginPath();
+      for (let i = 0; i < data.length; i++) {
+        const x = (i / (data.length - 1)) * w, y = (data[i] / 255) * h;
+        if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+      }
+      sctx.stroke();
+    }
+    frame();
+  }
+
+  // ---------- grid UI ----------
   const $ = id => document.getElementById(id);
   const gridEl = $("grid"), playBtn = $("playBtn"), phraseEl = $("phrase");
   const cells = {}; const nums = [];
@@ -311,6 +489,8 @@
 
     TRACKS.forEach(tr => {
       const row = document.createElement("div"); row.className = "row";
+      row.style.setProperty("--trk", tr.color);
+      row.style.setProperty("--glow", tr.color + "66");
       const lab = document.createElement("div"); lab.className = "label";
       const mb = document.createElement("button"); mb.textContent = tr.name; mb.title = "Click to mute or unmute";
       mb.addEventListener("click", () => { state.mute[tr.id] = !state.mute[tr.id]; mb.classList.toggle("muted", state.mute[tr.id]); });
@@ -323,7 +503,8 @@
         c.addEventListener("click", () => {
           state.grid[tr.id][i] = (state.grid[tr.id][i] + 1) % 3;
           paintCell(tr.id, i);
-          if (state.grid[tr.id][i]) { audio(); VOICES[tr.id](ctx.currentTime, state.vol[tr.id], stepLen()); }
+          const val = state.grid[tr.id][i];
+          if (val) { audio(); VOICES[tr.id](ctx.currentTime + 0.01, state.vol[tr.id], stepLen(), val === 2); }
         });
         row.appendChild(c); cells[tr.id].push(c);
       }
@@ -349,6 +530,8 @@
     [...phraseEl.children].forEach((el, i) => { el.className = bar < 0 ? "" : (i < bar ? "done" : (i === bar ? "cur" : "")); });
     $("barNum").textContent = bar < 0 ? "— / 16" : (bar + 1) + " / 16";
   }
+
+  // ---------- controls ----------
   function setBpm(v) {
     state.bpm = Math.max(60, Math.min(180, Math.round(v)));
     $("bpm").value = state.bpm; $("bpmVal").textContent = state.bpm;
@@ -358,28 +541,31 @@
     $("msPhrase").textContent = (beat * 64 / 1000).toFixed(1) + " s";
   }
   function setSwing(v) { state.swing = +v; $("swing").value = v; $("swingVal").textContent = v; }
+  function setKey(k) { state.key = +k; $("key").value = String(k); }
+  function setLen(v) { state.len = v / 100; $("length").value = v; }
   function loadPreset(name) {
     const p = PRESETS[name]; if (!p) return;
     TRACKS.forEach(t => { const s = p.p[t.id] || "0".repeat(16); state.grid[t.id] = s.split("").map(Number); });
-    setBpm(p.bpm); setSwing(p.swing); paintAll();
+    setBpm(p.bpm); setSwing(p.swing); setDrive(p.drive); setKey(p.key); setLen(p.len); paintAll();
   }
   function randomize() {
     const r = (prob) => Math.random() < prob;
     const g = state.grid;
     for (let i = 0; i < STEPS; i++) {
-      g.kick[i]  = (i % 4 === 0) ? (i === 0 ? 2 : 1) : (r(0.12) ? 1 : 0);
-      g.snare[i] = (i === 4 || i === 12) ? 2 : (r(0.06) ? 1 : 0);
-      g.clap[i]  = (i === 12 && r(0.5)) ? 1 : 0;
-      g.chat[i]  = (i % 2 === 0) ? (r(0.85) ? 1 : 0) : (r(0.35) ? 1 : 0);
-      g.ohat[i]  = (i % 4 === 2 && r(0.4)) ? 1 : 0;
-      g.perc[i]  = r(0.1) ? 1 : 0;
-      g.bass[i]  = (i % 4 === 0 && r(0.6)) || (i % 4 === 3 && r(0.25)) ? 1 : 0;
+      g.kick[i]  = i === 0 ? 2 : (i % 4 === 0 ? (r(0.5) ? 1 : 0) : (r(0.14) ? 1 : 0));
+      g.snare[i] = i === 8 ? 2 : (r(0.05) ? 1 : 0);
+      g.clap[i]  = (i === 8 && r(0.6)) ? 1 : 0;
+      g.chat[i]  = (i % 2 === 0) ? (r(0.2) ? 2 : 1) : (r(0.4) ? 1 : 0);
+      g.ohat[i]  = (i % 8 === 6 && r(0.4)) ? 1 : 0;
+      g.perc[i]  = r(0.07) ? 1 : 0;
+      g.b808[i]  = g.kick[i] ? (r(0.3) ? 2 : 1) : (r(0.08) ? 1 : 0);
+      g.synth[i] = (i === 0 && r(0.6)) ? 2 : (i % 4 === 2 && r(0.15) ? 1 : 0);
     }
     paintAll(); toast("New groove generated");
   }
   function encode() {
     const body = TRACKS.map(t => state.grid[t.id].join("")).join("-");
-    return "#b=" + state.bpm + "&s=" + state.swing + "&g=" + body;
+    return "#b=" + state.bpm + "&s=" + state.swing + "&d=" + Math.round(state.drive * 100) + "&k=" + state.key + "&l=" + Math.round(state.len * 100) + "&g=" + body;
   }
   function decode(hash) {
     try {
@@ -387,14 +573,15 @@
       const g = (q.get("g") || "").split("-");
       if (g.length !== TRACKS.length) return false;
       TRACKS.forEach((t, i) => { if (/^[012]{16}$/.test(g[i])) state.grid[t.id] = g[i].split("").map(Number); });
-      setBpm(+q.get("b") || 122); setSwing(Math.min(60, +q.get("s") || 0)); paintAll();
+      setBpm(+q.get("b") || 150); setSwing(Math.min(60, +q.get("s") || 0));
+      setDrive(Math.min(100, +q.get("d") || 0)); setKey(Math.min(11, +q.get("k") || 0)); setLen(Math.min(160, Math.max(20, +q.get("l") || 110)));
+      paintAll();
       return true;
     } catch (e) { return false; }
   }
   let toastTimer;
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1600); }
 
-  // tap tempo
   let taps = [];
   function tap() {
     const now = performance.now();
@@ -406,10 +593,13 @@
     } else { toast("Keep tapping..."); }
   }
 
-  // ---------- events ----------
   playBtn.addEventListener("click", () => state.playing ? stop() : start());
   $("bpm").addEventListener("input", e => setBpm(e.target.value));
   $("swing").addEventListener("input", e => setSwing(e.target.value));
+  $("drive").addEventListener("input", e => setDrive(+e.target.value));
+  $("key").addEventListener("change", e => setKey(e.target.value));
+  $("length").addEventListener("input", e => setLen(+e.target.value));
+  $("reverb").addEventListener("input", e => { state.reverb = e.target.value / 100; if (reverbReturn) reverbReturn.gain.value = state.reverb; });
   $("master").addEventListener("input", e => { state.master = e.target.value / 100; if (masterGain) masterGain.gain.value = state.master; });
   $("tapBtn").addEventListener("click", tap);
   $("loadPreset").addEventListener("click", () => { loadPreset($("preset").value); toast("Loaded " + $("preset").selectedOptions[0].text); });
@@ -428,9 +618,11 @@
     else if (e.key === "ArrowUp") { e.preventDefault(); setBpm(state.bpm + 1); }
     else if (e.key === "ArrowDown") { e.preventDefault(); setBpm(state.bpm - 1); }
   });
+  window.addEventListener("resize", () => { if (!analyser) drawFlat(); });
 
   buildGrid();
-  if (!(location.hash && decode(location.hash))) loadPreset("house");
+  drawFlat();
+  if (!(location.hash && decode(location.hash))) loadPreset("rage");
 })();
 </script>
 </body>
