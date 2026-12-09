@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Headphones">
+  <path d="M60 104 V84 A60 60 0 0 1 180 84 V104" fill="none" stroke="#1d2430" stroke-width="14" stroke-linecap="round"/>
+  <path d="M66 86 A54 54 0 0 1 174 86" fill="none" stroke="#3b4658" stroke-width="4"/>
+  <rect x="38" y="92" width="40" height="56" rx="16" fill="#1d2430"/>
+  <rect x="162" y="92" width="40" height="56" rx="16" fill="#1d2430"/>
+  <rect x="46" y="100" width="24" height="40" rx="10" fill="#0062b8"/>
+  <rect x="170" y="100" width="24" height="40" rx="10" fill="#0062b8"/>
+  <circle cx="58" cy="120" r="5" fill="#f2b84b"/>
+  <circle cx="182" cy="120" r="5" fill="#f2b84b"/>
+</svg>
