@@ -66,6 +66,39 @@ a:hover {
     flex-shrink: 0;
 }
 
+/* Project cards */
+.project-card {
+    display: block;
+    height: 100%;
+    padding: 1.6rem;
+    border: 1px solid #dee2e6;
+    border-top: 5px solid var(--ml-royal);
+    border-radius: 0.6rem;
+    background: #ffffff;
+    color: var(--ml-ink);
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 46, 93, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.project-card:hover {
+    color: var(--ml-ink);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 46, 93, 0.16);
+}
+.project-card svg {
+    font-size: 2rem;
+    color: var(--ml-navy);
+    margin-bottom: 0.75rem;
+}
+.project-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+.project-card .project-link {
+    font-weight: 700;
+    color: var(--ml-royal);
+}
+
 .fa-ul .fa-li svg {
     color: var(--ml-royal);
 }
