@@ -172,6 +172,7 @@
           <option value="rage">Rap: rage</option>
           <option value="trap">Rap: trap</option>
           <option value="boombap">Hip-hop: boom bap</option>
+          <option value="techhouse">House: tech house</option>
           <option value="house">House: four on the floor</option>
           <option value="dembow">Reggaeton: dembow</option>
           <option value="breaks">Breakbeat</option>
@@ -221,6 +222,9 @@
     boombap: { bpm: 90,  swing: 25, drive: 30, key: 2, len: 70,  p: {
       kick: "2000001000100000", b808: "1000001000100000", snare: "0000200000002000", clap: "0000000000000000",
       chat: "1010101010101010", ohat: "0000000000000000", perc: "0000000000010000", synth: "1000000000000000" } },
+    techhouse: { bpm: 126, swing: 8, drive: 12, key: 7, len: 28, p: {
+      kick: "1000100010001000", b808: "0010011000100110", snare: "0000000000000000", clap: "0000100000001000",
+      chat: "1011101110111011", ohat: "0010001000100010", perc: "0001000100010100", synth: "0000001000000000" } },
     house:   { bpm: 124, swing: 0,  drive: 20, key: 9, len: 40,  p: {
       kick: "1000100010001000", b808: "0010001000100010", snare: "0000000000000000", clap: "0000100000001000",
       chat: "0010001000100010", ohat: "0000000000000010", perc: "0000000100000100", synth: "0010000000100000" } },
@@ -267,7 +271,7 @@
     if (shaper) {
       shaper.curve = makeCurve(state.drive);
       bassTone.frequency.value = 900 + state.drive * 3600;   // more drive lets more grit through
-      bassOut.gain.value = 0.7 - state.drive * 0.3;           // keep the volume even
+      bassOut.gain.value = 0.42 - state.drive * 0.2;          // keep the 808 sitting under the drums
     }
   }
   function audio() {
@@ -276,7 +280,7 @@
       masterGain = ctx.createGain(); masterGain.gain.value = state.master;
       comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -18; comp.knee.value = 6; comp.ratio.value = 12; comp.attack.value = 0.002; comp.release.value = 0.15;
-      const limit = ctx.createGain(); limit.gain.value = 1.2;   // keeps the loudest beats from clipping
+      const limit = ctx.createGain(); limit.gain.value = 1.05;   // keeps the loudest beats from clipping
       analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
       masterGain.connect(comp); comp.connect(limit); limit.connect(analyser); analyser.connect(ctx.destination);
 
