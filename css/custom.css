@@ -1,0 +1,75 @@
+/* Michael Linton - overrides for the Start Bootstrap "Resume" theme */
+
+:root {
+    --ml-navy: #002e5d;      /* BYU navy */
+    --ml-royal: #0062b8;     /* BYU royal */
+    --ml-ink: #343a40;
+}
+
+/* Swap the theme's orange accent for BYU blues */
+.bg-primary {
+    background-color: var(--ml-navy) !important;
+}
+.text-primary {
+    color: var(--ml-royal) !important;
+}
+a {
+    color: var(--ml-royal);
+}
+a:hover {
+    color: var(--ml-navy);
+}
+
+#sideNav .navbar-nav .nav-item .nav-link.active,
+#sideNav .navbar-nav .nav-item .nav-link:focus {
+    color: #ffffff;
+}
+
+.img-profile {
+    border: 0.4rem solid rgba(255, 255, 255, 0.25);
+    background: #ffffff;
+}
+
+.social-icons .social-icon {
+    background-color: var(--ml-ink);
+}
+.social-icons .social-icon:hover {
+    background-color: var(--ml-royal);
+}
+
+/* Experience bullets */
+.resume-bullets {
+    padding-left: 1.1rem;
+    margin-bottom: 0;
+}
+.resume-bullets li {
+    margin-bottom: 0.35rem;
+}
+
+/* Skill cards */
+.skill-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    height: 100%;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid #dee2e6;
+    border-left: 4px solid var(--ml-royal);
+    border-radius: 0.5rem;
+    background: #f8f9fb;
+    font-weight: 600;
+    color: var(--ml-ink);
+}
+.skill-card svg {
+    font-size: 1.6rem;
+    color: var(--ml-navy);
+    flex-shrink: 0;
+}
+
+.fa-ul .fa-li svg {
+    color: var(--ml-royal);
+}
+.fa-ul .text-warning svg,
+.fa-ul .text-warning {
+    color: #e0a800 !important;
+}
